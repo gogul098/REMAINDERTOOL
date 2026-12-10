@@ -51,7 +51,8 @@ def _default_user_data_dir() -> Path:
 
 
 def load_config(path: Path | None = None) -> Config:
-    path = path or ROOT / "config.json"
+    # TRACKER_CONFIG lets tests (and power users) point at another file.
+    path = path or Path(os.environ.get("TRACKER_CONFIG") or ROOT / "config.json")
     if not path.exists():
         raise ConfigError(f"{path} not found; copy config.example.json to config.json")
     try:
